@@ -28,27 +28,32 @@ h2{font:700 clamp(30px,4.4vw,46px)/1.1 "Playfair Display",Georgia,serif;margin:0
 <body>
 <div id="cover" role="dialog" aria-modal="true" aria-label="Bìa thiệp cưới">
 <style>
-#cover{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;color:#f6e9d6;overflow:hidden;cursor:pointer;
-background:radial-gradient(120% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(30,0,6,.55) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),#6e1424;
-transition:transform 1.1s cubic-bezier(.7,0,.25,1) .55s}
-#cover .ct{align-self:end;text-align:center;padding:0 20px 26px}
-#cover .ct small{display:block;font:500 clamp(19px,4.6vw,25px)/1.2 "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.05em;color:#f3e2c7}
-#cover .ct h1{font:600 clamp(48px,12vw,84px)/1.1 "Dancing Script",cursive;margin:10px 0 0;color:#fbf1e2;text-shadow:0 2px 12px rgba(0,0,0,.25)}
-#cover .band{position:relative;width:100%;height:190px;display:grid;place-items:center}
-#cover .lace{position:absolute;left:0;top:5px;width:100%;height:180px;filter:drop-shadow(0 8px 10px rgba(20,0,4,.45))}
-#cover .seal{position:relative;width:158px;height:196px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(20,0,4,.5));transition:transform .5s ease,opacity .5s ease}
+#cover{position:fixed;inset:0;z-index:100;color:#f6e9d6;cursor:pointer;overflow:hidden}
+#cover .half{position:absolute;left:0;right:0;height:50%;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+background:radial-gradient(120% 80% at 50% 50%,rgba(0,0,0,0) 40%,rgba(30,0,6,.55) 100%) 0 0/100% 200% no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),#6e1424;
+transition:transform 1.15s cubic-bezier(.7,0,.25,1) .5s}
+#cover .top{top:0;justify-content:flex-end;padding:0 12px 122px}
+#cover .bot{bottom:0;justify-content:flex-start;padding:128px 12px 0;background-position:0 100%,0 0,0 0}
+#cover .lace{position:absolute;left:0;width:100%;height:180px;filter:drop-shadow(0 6px 8px rgba(20,0,4,.4))}
+#cover .top .lace{bottom:-90px}
+#cover .bot .lace{top:-90px}
+#cover small{display:block;font:500 clamp(19px,4.6vw,25px)/1.2 "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.05em;color:#f3e2c7;text-align:center}
+#cover h1{font:600 min(78px,9.4vw)/1.15 "Dancing Script",cursive;margin:8px 0 0;color:#fbf1e2;white-space:nowrap;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+#cover .seal{position:absolute;left:50%;top:50%;width:158px;height:196px;margin:-98px 0 0 -79px;border:0;padding:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 10px 14px rgba(20,0,4,.5));transition:transform .5s ease,opacity .5s ease}
 #cover .seal:focus-visible{outline:3px solid #f3d58c;outline-offset:6px;border-radius:50%}
 #cover .seal svg{width:100%;height:100%;display:block}
-#cover .go{align-self:start;margin-top:30px;background:none;border:0;color:#f6e9d6;font:500 clamp(19px,4.4vw,24px) "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;cursor:pointer;padding:12px 18px;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
+#cover .go{background:none;border:0;color:#f6e9d6;font:500 clamp(19px,4.4vw,24px) "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;cursor:pointer;padding:12px 18px;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
 #cover .go:focus-visible{outline:2px solid #f3d58c;outline-offset:4px;border-radius:8px}
 @keyframes pulse{50%{opacity:.55}}
 #cover.opening .seal{transform:scale(1.18);opacity:0}
-#cover.opening .go{animation:none;opacity:0;transition:opacity .3s}
-#cover.opening{transform:translateY(-102%)}
-@media (prefers-reduced-motion:reduce){#cover{transition:none}}
+#cover.opening .go{animation:none}
+#cover.opening .top{transform:translateY(-101%)}
+#cover.opening .bot{transform:translateY(101%)}
+@media (prefers-reduced-motion:reduce){#cover .half{transition:none}}
 </style>
-  <div class="ct"><small>Thư mời cưới từ</small><h1>Phương Nam &amp; Bảo Ngân</h1></div>
-  <div class="band">
+  <div class="half top">
+    <small>Thư mời cưới từ</small>
+    <h1 id="cvname">Phương Nam &amp; Bảo Ngân</h1>
     <svg class="lace" aria-hidden="true">
       <defs>
         <pattern id="lc" width="36" height="180" patternUnits="userSpaceOnUse">
@@ -65,41 +70,46 @@ transition:transform 1.1s cubic-bezier(.7,0,.25,1) .55s}
       </defs>
       <rect width="100%" height="180" fill="url(#lc)"/>
     </svg>
-    <button class="seal" id="seal" type="button" aria-label="Mở thiệp">
-      <svg viewBox="0 0 160 200" aria-hidden="true">
-        <defs>
-          <radialGradient id="wax" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f1e5cf"/><stop offset="1" stop-color="#d9c7a6"/></radialGradient>
-          <filter id="emb"><feOffset dx="0" dy="1.2"/><feGaussianBlur stdDeviation=".6" result="b"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="b" operator="in" result="hi"/><feMerge><feMergeNode in="hi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <path d="M80 4C118 3 150 40 153 92c3 52-24 101-71 104C35 199 8 158 7 104 6 50 38 5 80 4Z" fill="url(#wax)"/>
-        <ellipse cx="80" cy="100" rx="58" ry="78" fill="none" stroke="#cdb894" stroke-width="5" stroke-dasharray=".1 9.5" stroke-linecap="round"/>
-        <ellipse cx="80" cy="100" rx="50" ry="69" fill="none" stroke="#d8c6a4" stroke-width="1.5"/>
-        <g filter="url(#emb)" fill="none" stroke="#c9b28a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M80 112C80 128 78 140 74 150M80 126c8-2 14-8 16-16M78 136c-8-1-14-6-16-13"/>
-          <g transform="translate(80 84)">
-            <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z"/>
-            <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(72)"/>
-            <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(144)"/>
-            <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(216)"/>
-            <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(288)"/>
-            <circle r="3.5"/>
-          </g>
-        </g>
-        <text x="80" y="166" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="19" fill="#c4ad85" filter="url(#emb)">N &amp; N</text>
-      </svg>
-    </button>
   </div>
-  <button class="go" id="go" type="button">Mở thiệp</button>
+  <div class="half bot">
+    <svg class="lace" aria-hidden="true"><rect width="100%" height="180" fill="url(#lc)"/></svg>
+    <button class="go" id="go" type="button">Mở thiệp</button>
+  </div>
+  <button class="seal" id="seal" type="button" aria-label="Mở thiệp">
+    <svg viewBox="0 0 160 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="wax" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f1e5cf"/><stop offset="1" stop-color="#d9c7a6"/></radialGradient>
+        <filter id="emb"><feOffset dx="0" dy="1.2"/><feGaussianBlur stdDeviation=".6" result="b"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="b" operator="in" result="hi"/><feMerge><feMergeNode in="hi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M80 4C118 3 150 40 153 92c3 52-24 101-71 104C35 199 8 158 7 104 6 50 38 5 80 4Z" fill="url(#wax)"/>
+      <ellipse cx="80" cy="100" rx="58" ry="78" fill="none" stroke="#cdb894" stroke-width="5" stroke-dasharray=".1 9.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="100" rx="50" ry="69" fill="none" stroke="#d8c6a4" stroke-width="1.5"/>
+      <g filter="url(#emb)" fill="none" stroke="#c9b28a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 112C80 128 78 140 74 150M80 126c8-2 14-8 16-16M78 136c-8-1-14-6-16-13"/>
+        <g transform="translate(80 84)">
+          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z"/>
+          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(72)"/>
+          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(144)"/>
+          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(216)"/>
+          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(288)"/>
+          <circle r="3.5"/>
+        </g>
+      </g>
+      <text x="80" y="166" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="19" fill="#c4ad85" filter="url(#emb)">N &amp; N</text>
+    </svg>
+  </button>
 <script>
 {
-  const cv=document.getElementById('cover');
+  const cv=document.getElementById('cover'),nm=document.getElementById('cvname');
   document.documentElement.style.overflow='hidden';
+  const fit=()=>{nm.style.fontSize='';const max=cv.clientWidth-24;let s=parseFloat(getComputedStyle(nm).fontSize);while(nm.scrollWidth>max&&s>18){s-=1;nm.style.fontSize=s+'px';}};
+  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
   let opened=false;
   const open=()=>{
     if(opened) return; opened=true;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     cv.classList.add('opening');
-    setTimeout(()=>{cv.remove();document.documentElement.style.overflow='';window.scrollTo(0,0);}, reduce?0:1750);
+    setTimeout(()=>{cv.remove();document.documentElement.style.overflow='';removeEventListener('resize',fit);window.scrollTo(0,0);}, reduce?0:1750);
   };
   cv.addEventListener('click',open);
   document.addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}});
