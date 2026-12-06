@@ -28,88 +28,92 @@ h2{font:700 clamp(30px,4.4vw,46px)/1.1 "Playfair Display",Georgia,serif;margin:0
 <body>
 <div id="cover" role="dialog" aria-modal="true" aria-label="Bìa thiệp cưới">
 <style>
-#cover{position:fixed;inset:0;z-index:100;color:#f6e9d6;cursor:pointer;overflow:hidden}
-#cover .half{position:absolute;left:0;right:0;height:50%;display:flex;flex-direction:column;align-items:center;overflow:hidden;
-background:radial-gradient(120% 80% at 50% 50%,rgba(0,0,0,0) 40%,rgba(30,0,6,.55) 100%) 0 0/100% 200% no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),#6e1424;
-transition:transform 1.15s cubic-bezier(.7,0,.25,1) .5s}
-#cover .top{top:0;justify-content:flex-end;padding:0 12px 122px}
-#cover .bot{bottom:0;justify-content:flex-start;padding:128px 12px 0;background-position:0 100%,0 0,0 0}
-#cover .lace{position:absolute;left:0;width:100%;height:180px;filter:drop-shadow(0 6px 8px rgba(20,0,4,.4))}
-#cover .top .lace{bottom:-90px}
-#cover .bot .lace{top:-90px}
-#cover small{display:block;font:500 clamp(19px,4.6vw,25px)/1.2 "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.05em;color:#f3e2c7;text-align:center}
-#cover h1{font:600 min(78px,9.4vw)/1.15 "Dancing Script",cursive;margin:8px 0 0;color:#fbf1e2;white-space:nowrap;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.25)}
-#cover .seal{position:absolute;left:50%;top:50%;width:158px;height:196px;margin:-98px 0 0 -79px;border:0;padding:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 10px 14px rgba(20,0,4,.5));transition:transform .5s ease,opacity .5s ease}
-#cover .seal:focus-visible{outline:3px solid #f3d58c;outline-offset:6px;border-radius:50%}
+#cover{position:fixed;inset:0;z-index:100;cursor:pointer;overflow:hidden;perspective:1800px;background:#3f0912;transition:opacity .7s ease 2.1s}
+#cover .fl{position:absolute;inset:0;backface-visibility:visible;
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(0,0,0,.28)' transform='translate(1 1.4)'><path d='M20 250C40 190 70 150 120 120S190 60 200 10'/><path d='M70 160c-20-6-34-20-38-38 18 2 32 14 38 38zM120 120c4-20 16-34 34-40-2 18-14 32-34 40zM160 70c-18-4-30-16-34-32 16 2 28 12 34 32z'/><g transform='translate(52 196)'><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(72)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(144)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(216)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(288)'/><circle r='3'/></g><g transform='translate(178 40) scale(.8)'><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(72)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(144)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(216)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(288)'/><circle r='3'/></g></g><g stroke='rgba(255,210,215,.13)'><path d='M20 250C40 190 70 150 120 120S190 60 200 10'/><path d='M70 160c-20-6-34-20-38-38 18 2 32 14 38 38zM120 120c4-20 16-34 34-40-2 18-14 32-34 40zM160 70c-18-4-30-16-34-32 16 2 28 12 34 32z'/><g transform='translate(52 196)'><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(72)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(144)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(216)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(288)'/><circle r='3'/></g><g transform='translate(178 40) scale(.8)'><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(72)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(144)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(216)'/><path d='M0-3c-6-6-7-16 0-21 7 5 6 15 0 21z' transform='rotate(288)'/><circle r='3'/></g></g></g></svg>") 0 0/220px 260px,
+url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+#741628;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+#cover .lf{clip-path:polygon(0 0,0 100%,57% 52%);transform-origin:0 50%;filter:brightness(.86)}
+#cover .rf{clip-path:polygon(100% 0,100% 100%,43% 52%);transform-origin:100% 50%;filter:brightness(.86)}
+#cover .bf{clip-path:polygon(0 100%,100% 100%,100% 96%,50% 47%,0 96%);transform-origin:50% 100%;filter:brightness(.97)}
+#cover .tf{clip-path:polygon(0 0,100% 0,100% 6%,53% 57%,50% 58.5%,47% 57%,0 6%);transform-origin:50% 0;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+#cover .shade{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(110% 70% at 50% 50%,rgba(0,0,0,0) 45%,rgba(25,0,5,.5) 100%)}
+#cover .txt{position:absolute;left:0;right:0;top:10%;text-align:center;color:#f6e7d2;z-index:5;padding:0 12px;transition:opacity .4s}
+#cover .txt small{display:block;font:500 clamp(17px,4.2vw,23px)/1.2 "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:#efd9b8}
+#cover .txt h1{font:600 min(72px,9vw)/1.15 "Dancing Script",cursive;margin:6px 0 0;white-space:nowrap;color:#fbf1e2;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+#cover .hint{position:absolute;left:0;right:0;bottom:9%;text-align:center;z-index:5;color:#f1dcc0;font:500 clamp(17px,4vw,22px) "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;animation:cvpulse 2.4s ease-in-out infinite;transition:opacity .3s}
+@keyframes cvpulse{50%{opacity:.5}}
+#cover .seal{position:absolute;left:50%;top:58%;width:clamp(92px,22vw,120px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:6;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(20,0,4,.55));transition:transform .45s ease,opacity .45s ease}
 #cover .seal svg{width:100%;height:100%;display:block}
-#cover .go{background:none;border:0;color:#f6e9d6;font:500 clamp(19px,4.4vw,24px) "Playfair Display",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;cursor:pointer;padding:12px 18px;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
-#cover .go:focus-visible{outline:2px solid #f3d58c;outline-offset:4px;border-radius:8px}
-@keyframes pulse{50%{opacity:.55}}
-#cover.opening .seal{transform:scale(1.18);opacity:0}
-#cover.opening .go{animation:none}
-#cover.opening .top{transform:translateY(-101%)}
-#cover.opening .bot{transform:translateY(101%)}
-@media (prefers-reduced-motion:reduce){#cover .half{transition:none}}
+#cover .seal:focus-visible{outline:3px solid #f3d58c;outline-offset:6px;border-radius:50%}
+#cover.opening .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
+#cover.opening .txt,#cover.opening .hint{opacity:0;animation:none}
+#cover.opening .tf{transform:rotateX(178deg);transition-delay:.35s;z-index:1}
+#cover.opening .lf{transform:rotateY(-178deg);transition-delay:.95s}
+#cover.opening .rf{transform:rotateY(178deg);transition-delay:1.05s}
+#cover.opening .bf{transform:rotateX(-178deg);transition-delay:1.2s}
+#cover.opening{opacity:0;pointer-events:none}
+#cover.opening .shade{opacity:0;transition:opacity .6s .4s}
+.bfly{position:fixed;z-index:101;pointer-events:none;width:46px;height:40px;left:0;top:0;animation:bfly var(--d,4.5s) cubic-bezier(.4,.1,.5,1) forwards}
+.bfly .w{transform-origin:50% 50%;animation:flap .22s ease-in-out infinite alternate}
+.bfly .w2{animation-delay:.04s}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes bfly{0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(.6);opacity:0}10%{opacity:1}50%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1)}90%{opacity:1}100%{transform:translate(var(--x2),var(--y2)) rotate(var(--r2)) scale(.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){#cover,#cover .fl{transition:none}.bfly{display:none}}
 </style>
-  <div class="half top">
-    <small>Thư mời cưới từ</small>
-    <h1 id="cvname">Phương Nam &amp; Bảo Ngân</h1>
-    <svg class="lace" aria-hidden="true">
-      <defs>
-        <pattern id="lc" width="36" height="180" patternUnits="userSpaceOnUse">
-          <path d="M0 42A18 18 0 0 1 36 42L36 138A18 18 0 0 1 0 138Z" fill="#8c2134"/>
-          <path d="M0 42A18 18 0 0 1 36 42L36 138A18 18 0 0 1 0 138Z" fill="none" stroke="#a9364a" stroke-width="1"/>
-          <circle cx="18" cy="40" r="6" fill="#5c0d1b"/><circle cx="18" cy="140" r="6" fill="#5c0d1b"/>
-          <circle cx="8" cy="31" r="2" fill="#5c0d1b"/><circle cx="28" cy="31" r="2" fill="#5c0d1b"/>
-          <circle cx="8" cy="149" r="2" fill="#5c0d1b"/><circle cx="28" cy="149" r="2" fill="#5c0d1b"/>
-          <path d="M0 60L36 120M36 60L0 120" stroke="#6a1222" stroke-width="1.2" opacity=".7"/>
-          <circle cx="18" cy="90" r="7" fill="none" stroke="#b44a5c" stroke-width="1.4"/>
-          <circle cx="18" cy="90" r="2.2" fill="#b44a5c"/>
-          <circle cx="0" cy="90" r="3" fill="#5c0d1b"/><circle cx="36" cy="90" r="3" fill="#5c0d1b"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="180" fill="url(#lc)"/>
-    </svg>
-  </div>
-  <div class="half bot">
-    <svg class="lace" aria-hidden="true"><rect width="100%" height="180" fill="url(#lc)"/></svg>
-    <button class="go" id="go" type="button">Mở thiệp</button>
-  </div>
+  <div class="fl bf"></div>
+  <div class="fl lf"></div>
+  <div class="fl rf"></div>
+  <div class="fl tf"></div>
+  <div class="shade"></div>
+  <div class="txt"><small>Thư mời cưới</small><h1 id="cvname">Phương Nam &amp; Bảo Ngân</h1></div>
   <button class="seal" id="seal" type="button" aria-label="Mở thiệp">
-    <svg viewBox="0 0 160 200" aria-hidden="true">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true">
       <defs>
-        <radialGradient id="wax" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f1e5cf"/><stop offset="1" stop-color="#d9c7a6"/></radialGradient>
-        <filter id="emb"><feOffset dx="0" dy="1.2"/><feGaussianBlur stdDeviation=".6" result="b"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="b" operator="in" result="hi"/><feMerge><feMergeNode in="hi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="sgold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".5" stop-color="#d7aa50"/><stop offset="1" stop-color="#9a6b1f"/></radialGradient>
+        <filter id="semb"><feOffset dy="1"/><feGaussianBlur stdDeviation=".5" result="b"/><feFlood flood-color="#fff6d6" flood-opacity=".8"/><feComposite in2="b" operator="in" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <path d="M80 4C118 3 150 40 153 92c3 52-24 101-71 104C35 199 8 158 7 104 6 50 38 5 80 4Z" fill="url(#wax)"/>
-      <ellipse cx="80" cy="100" rx="58" ry="78" fill="none" stroke="#cdb894" stroke-width="5" stroke-dasharray=".1 9.5" stroke-linecap="round"/>
-      <ellipse cx="80" cy="100" rx="50" ry="69" fill="none" stroke="#d8c6a4" stroke-width="1.5"/>
-      <g filter="url(#emb)" fill="none" stroke="#c9b28a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M80 112C80 128 78 140 74 150M80 126c8-2 14-8 16-16M78 136c-8-1-14-6-16-13"/>
-        <g transform="translate(80 84)">
-          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z"/>
-          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(72)"/>
-          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(144)"/>
-          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(216)"/>
-          <path d="M0 -3C-6 -8 -8 -18 0 -24C8 -18 6 -8 0 -3Z" transform="rotate(288)"/>
-          <circle r="3.5"/>
-        </g>
+      <path d="M0-56C12-57 20-50 30-49 40-47 47-38 50-28 54-17 58-9 56 2 55 13 58 22 52 32 46 42 38 46 28 51 17 56 9 57-2 56-13 56-21 58-31 52-41 47-48 40-52 29-56 18-57 10-56-1-55-12-58-21-52-31-46-41-37-48-27-52-17-56-10-55 0-56Z" fill="url(#sgold)"/>
+      <circle r="40" fill="none" stroke="#a87b2c" stroke-width="2"/>
+      <circle r="35" fill="none" stroke="#e8c67a" stroke-width="1" stroke-dasharray="1 3"/>
+      <g filter="url(#semb)" fill="#b8873a" stroke="#8a5f1c" stroke-width=".6">
+        <path d="M0 2C-4-8-14-14-26-12-18-6-12 0-4 4Z"/><path d="M0 2C4-8 14-14 26-12 18-6 12 0 4 4Z"/>
+        <path d="M-2 4C-8 8-16 14-18 22-10 20-4 14-1 7Z"/><path d="M2 4C8 8 16 14 18 22 10 20 4 14 1 7Z"/>
+        <ellipse cx="0" cy="4" rx="1.8" ry="10"/>
+        <path d="M-1-6C-3-11-6-14-9-15M1-6C3-11 6-14 9-15" fill="none"/>
       </g>
-      <text x="80" y="166" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="19" fill="#c4ad85" filter="url(#emb)">N &amp; N</text>
+      <text y="34" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="10" fill="#7a5214" filter="url(#semb)">N &amp; N</text>
     </svg>
   </button>
+  <div class="hint">Chạm để mở thiệp</div>
 <script>
 {
   const cv=document.getElementById('cover'),nm=document.getElementById('cvname');
   document.documentElement.style.overflow='hidden';
   const fit=()=>{nm.style.fontSize='';const max=cv.clientWidth-24;let s=parseFloat(getComputedStyle(nm).fontSize);while(nm.scrollWidth>max&&s>18){s-=1;nm.style.fontSize=s+'px';}};
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+  const BF='<svg viewBox="-23 -20 46 40"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e4b85c"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs><g class="w"><path d="M-1 -2C-8 -18 -22 -18 -21 -7-20 0-10 1-2 0Z" fill="url(#bg1)"/><path d="M-1 1C-10 3-17 12-11 16-6 19-2 10-1 3Z" fill="url(#bg1)" opacity=".9"/></g><g class="w w2"><path d="M1 -2C8 -18 22 -18 21 -7 20 0 10 1 2 0Z" fill="url(#bg1)"/><path d="M1 1C10 3 17 12 11 16 6 19 2 10 1 3Z" fill="url(#bg1)" opacity=".9"/></g><path d="M0-8V12" stroke="#6b4512" stroke-width="2" stroke-linecap="round"/></svg>';
+  const flyButterflies=()=>{
+    const W=innerWidth,H=innerHeight;
+    for(let i=0;i<7;i++){
+      const b=document.createElement('div');b.className='bfly';b.innerHTML=BF;
+      const x0=W*(.3+Math.random()*.4),y0=H*(.5+Math.random()*.15);
+      const x1=W*(.1+Math.random()*.8),y1=H*(.25+Math.random()*.3);
+      const x2=W*(Math.random()*1.1-.05),y2=-60-Math.random()*80;
+      const st=b.style;st.setProperty('--x0',x0+'px');st.setProperty('--y0',y0+'px');st.setProperty('--x1',x1+'px');st.setProperty('--y1',y1+'px');st.setProperty('--x2',x2+'px');st.setProperty('--y2',y2+'px');
+      st.setProperty('--r0',(Math.random()*40-20)+'deg');st.setProperty('--r1',(Math.random()*50-25)+'deg');st.setProperty('--r2',(Math.random()*40-20)+'deg');
+      st.setProperty('--d',(3.8+Math.random()*2)+'s');st.animationDelay=(i*.18)+'s';
+      const s=.7+Math.random()*.6;st.width=46*s+'px';st.height=40*s+'px';
+      document.body.appendChild(b);setTimeout(()=>b.remove(),7000);
+    }
+  };
   let opened=false;
   const open=()=>{
     if(opened) return; opened=true;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     cv.classList.add('opening');
-    setTimeout(()=>{cv.remove();document.documentElement.style.overflow='';removeEventListener('resize',fit);window.scrollTo(0,0);}, reduce?0:1750);
+    if(!reduce) setTimeout(flyButterflies,1100);
+    setTimeout(()=>{cv.remove();document.documentElement.style.overflow='';removeEventListener('resize',fit);window.scrollTo(0,0);}, reduce?0:2900);
   };
   cv.addEventListener('click',open);
   document.addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}});
