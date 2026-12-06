@@ -47,7 +47,7 @@ nav a:hover,nav a:focus-visible{background:rgba(138,100,20,.1);outline:none}
 .date span{border-block:1px solid rgba(176,132,48,.6);padding:6px 4px;min-width:5.5em}
 .lunar{font-size:14px;color:var(--mute);margin:12px 0 0}
 .petals{position:absolute;top:0;left:0;right:0;height:var(--H,100%);pointer-events:none;overflow:hidden;z-index:15}
-.petal{position:absolute;top:-30px;background:#c8203a;border-radius:80% 10% 80% 10%;opacity:.85;animation:fall linear infinite;box-shadow:inset -2px -2px 0 rgba(110,8,22,.35)}
+.petal{position:absolute;top:-30px;background:#800020;border-radius:80% 10% 80% 10%;opacity:.85;animation:fall linear infinite;box-shadow:inset -2px -2px 0 rgba(110,8,22,.35)}
 .petal.fl,.pile .fl{background:none;border-radius:0;box-shadow:none;overflow:visible}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),calc(var(--H) * .5)) rotate(270deg)}100%{transform:translate(0,calc(var(--H) - 20px)) rotate(540deg)}}
 .cd{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:28px auto 0;flex-wrap:wrap}
@@ -59,7 +59,7 @@ nav a:hover,nav a:focus-visible{background:rgba(138,100,20,.1);outline:none}
   <p class="kicker">Trân trọng báo tin lễ thành hôn</p>
   <svg class="emblem" viewBox="0 0 300 300" role="img" aria-label="Biểu tượng Song Hỷ">
     <defs>
-      <radialGradient id="gd" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d63a3a"/><stop offset=".6" stop-color="#b01c26"/><stop offset="1" stop-color="#7d0f18"/></radialGradient>
+      <radialGradient id="gd" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffbf0"/><stop offset=".6" stop-color="#f6e4b8"/><stop offset="1" stop-color="#e0bf78"/></radialGradient>
       <g id="flower"><g fill="#c8203a"><ellipse cx="0" cy="-9" rx="6" ry="9"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="3.5" fill="#f3d58c"/></g>
       <path id="leaf" d="M0 0c6-8 16-10 22-6-6 8-16 10-22 6z" fill="#e8c36d"/>
     </defs>
@@ -68,10 +68,10 @@ nav a:hover,nav a:focus-visible{background:rgba(138,100,20,.1);outline:none}
     <g id="ring"></g>
     <circle cx="150" cy="154" r="92" fill="#8a6414" opacity=".15"/>
     <circle cx="150" cy="150" r="92" fill="url(#gd)"/>
-    <circle cx="150" cy="150" r="84" fill="none" stroke="#e9c46a" stroke-width="2.5"/>
-    <circle cx="150" cy="150" r="78" fill="none" stroke="#e9c46a" stroke-width="1"/>
+    <circle cx="150" cy="150" r="84" fill="none" stroke="#a9822f" stroke-width="2.5"/>
+    <circle cx="150" cy="150" r="78" fill="none" stroke="#a9822f" stroke-width="1"/>
     <path d="M110 100 A62 62 0 0 1 190 100" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-    <text x="150" y="180" text-anchor="middle" font-size="104" font-family="'Dancing Script',cursive" font-weight="700" fill="#f3d58c">Hỷ</text>
+    <text x="150" y="180" text-anchor="middle" font-size="104" font-family="'Dancing Script',cursive" font-weight="700" fill="#7a5512">Hỷ</text>
   </svg>
   <h1 class="names">Phương Nam <span class="amp">&amp;</span> Bảo Ngân</h1>
   <div class="date"><span>Tháng Ba</span><b>06 &amp; 07</b><span>2027</span></div>
@@ -213,7 +213,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <style>
 footer{position:relative;background:var(--red2);color:var(--mute);text-align:center;padding:48px 16px 72px;overflow:hidden}
 .pile{position:absolute;left:0;right:0;bottom:0;height:44px;pointer-events:none}
-.pile i{position:absolute;background:#c8203a;border-radius:80% 10% 80% 10%;opacity:.9;box-shadow:inset -2px -2px 0 rgba(110,8,22,.35)}
+.pile i{position:absolute;background:#800020;border-radius:80% 10% 80% 10%;opacity:.9;box-shadow:inset -2px -2px 0 rgba(110,8,22,.35)}
 footer .n{font:600 clamp(32px,5vw,44px) "Dancing Script",cursive;color:var(--gold2);margin:0}
 footer p{margin:6px 0 0}
 </style>
@@ -236,7 +236,7 @@ footer p{margin:6px 0 0}
   ring.innerHTML=g;
 
   // cánh hoa rơi suốt thiệp và đọng lại ở cuối trang
-  const FL=(w,cls,st)=>`<svg class="${cls} fl" viewBox="-13 -13 26 26" width="${w}" height="${w}" style="${st}">`+[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><path d="M0 -1C-5 -4 -6 -10 -2.2 -12.2L0 -10.6L2.2 -12.2C6 -10 5 -4 0 -1Z" fill="#c41e3a"/><path d="M0 -2.5C-2.5 -4.5 -3 -8 -1 -9.5L0 -8.8L1 -9.5C3 -8 2.5 -4.5 0 -2.5Z" fill="#e4526a"/></g>`).join('')+`<circle r="2.8" fill="#e9c46a"/>`+[0,60,120,180,240,300].map(a=>`<circle cx="${(4*Math.sin(a*Math.PI/180)).toFixed(2)}" cy="${(-4*Math.cos(a*Math.PI/180)).toFixed(2)}" r=".9" fill="#7a1020"/>`).join('')+`</svg>`;
+  const FL=(w,cls,st)=>`<svg class="${cls} fl" viewBox="-13 -13 26 26" width="${w}" height="${w}" style="${st}">`+[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><path d="M0 -1C-5 -4 -6 -10 -2.2 -12.2L0 -10.6L2.2 -12.2C6 -10 5 -4 0 -1Z" fill="#7a0f1f"/><path d="M0 -2.5C-2.5 -4.5 -3 -8 -1 -9.5L0 -8.8L1 -9.5C3 -8 2.5 -4.5 0 -2.5Z" fill="#9e1b32"/></g>`).join('')+`<circle r="2.8" fill="#e9c46a"/>`+[0,60,120,180,240,300].map(a=>`<circle cx="${(4*Math.sin(a*Math.PI/180)).toFixed(2)}" cy="${(-4*Math.cos(a*Math.PI/180)).toFixed(2)}" r=".9" fill="#7a1020"/>`).join('')+`</svg>`;
   const pe=document.getElementById('petals');
   const ft=document.querySelector('footer');
   const docH=()=>ft.offsetTop+ft.offsetHeight;
