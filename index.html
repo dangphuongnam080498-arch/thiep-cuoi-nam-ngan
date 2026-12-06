@@ -54,11 +54,10 @@ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240'
 #cover.opening .bf{transform:rotateX(-178deg);transition-delay:1.2s}
 #cover.opening{opacity:0;pointer-events:none}
 #cover.opening .shade{opacity:0;transition:opacity .6s .4s}
-.bfly{position:fixed;z-index:101;pointer-events:none;width:46px;height:40px;left:0;top:0;animation:bfly var(--d,4.5s) cubic-bezier(.4,.1,.5,1) forwards}
-.bfly .w{transform-origin:50% 50%;animation:flap .22s ease-in-out infinite alternate}
+.bfly{position:fixed;z-index:101;pointer-events:none;width:46px;height:40px;left:0;top:0;opacity:0;will-change:transform,opacity}
+.bfly .w{transform-origin:50% 50%;animation:flap .2s ease-in-out infinite alternate}
 .bfly .w2{animation-delay:.04s}
 @keyframes flap{to{transform:scaleX(.25)}}
-@keyframes bfly{0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(.6);opacity:0}10%{opacity:1}50%{transform:translate(var(--x1),var(--y1)) rotate(var(--r1)) scale(1)}90%{opacity:1}100%{transform:translate(var(--x2),var(--y2)) rotate(var(--r2)) scale(.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){#cover,#cover .fl{transition:none}.bfly{display:none}}
 </style>
   <div class="fl bf"></div>
@@ -94,17 +93,34 @@ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240'
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
   const BF='<svg viewBox="-23 -20 46 40"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e4b85c"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs><g class="w"><path d="M-1 -2C-8 -18 -22 -18 -21 -7-20 0-10 1-2 0Z" fill="url(#bg1)"/><path d="M-1 1C-10 3-17 12-11 16-6 19-2 10-1 3Z" fill="url(#bg1)" opacity=".9"/></g><g class="w w2"><path d="M1 -2C8 -18 22 -18 21 -7 20 0 10 1 2 0Z" fill="url(#bg1)"/><path d="M1 1C10 3 17 12 11 16 6 19 2 10 1 3Z" fill="url(#bg1)" opacity=".9"/></g><path d="M0-8V12" stroke="#6b4512" stroke-width="2" stroke-linecap="round"/></svg>';
   const flyButterflies=()=>{
-    const W=innerWidth,H=innerHeight;
+    const W=innerWidth,H=innerHeight,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     for(let i=0;i<7;i++){
       const b=document.createElement('div');b.className='bfly';b.innerHTML=BF;
-      const x0=W*(.3+Math.random()*.4),y0=H*(.5+Math.random()*.15);
-      const x1=W*(.1+Math.random()*.8),y1=H*(.25+Math.random()*.3);
-      const x2=W*(Math.random()*1.1-.05),y2=-60-Math.random()*80;
-      const st=b.style;st.setProperty('--x0',x0+'px');st.setProperty('--y0',y0+'px');st.setProperty('--x1',x1+'px');st.setProperty('--y1',y1+'px');st.setProperty('--x2',x2+'px');st.setProperty('--y2',y2+'px');
-      st.setProperty('--r0',(Math.random()*40-20)+'deg');st.setProperty('--r1',(Math.random()*50-25)+'deg');st.setProperty('--r2',(Math.random()*40-20)+'deg');
-      st.setProperty('--d',(3.8+Math.random()*2)+'s');st.animationDelay=(i*.18)+'s';
-      const s=.7+Math.random()*.6;st.width=46*s+'px';st.height=40*s+'px';
-      document.body.appendChild(b);setTimeout(()=>b.remove(),7000);
+      const s=.7+Math.random()*.6,w=46*s,h=40*s;b.style.width=w+'px';b.style.height=h+'px';
+      document.body.appendChild(b);
+      // điểm xuất phát gần con dấu, điểm cuối nằm hẳn ngoài màn hình
+      const p0={x:W*(.42+Math.random()*.16),y:H*(.52+Math.random()*.1)};
+      const side=Math.random();
+      const p3=side<.6?{x:W*(Math.random()*1.2-.1),y:-h-120}:(side<.8?{x:-w-120,y:H*(Math.random()*.5)}:{x:W+w+120,y:H*(Math.random()*.5)});
+      const p1={x:p0.x+(Math.random()-.5)*W*.9,y:p0.y-H*(.15+Math.random()*.25)};
+      const p2={x:p3.x+(Math.random()-.5)*W*.6,y:p3.y+H*(.25+Math.random()*.3)};
+      const dur=4200+Math.random()*2200,delay=i*160,amp=10+Math.random()*14,fr=1.2+Math.random()*1.2,ph=Math.random()*6;
+      let start=null,ang=0;
+      const bez=(t,k)=>{const u=1-t;return u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k];};
+      const step=now=>{
+        if(start===null)start=now+delay;
+        const el=now-start;if(el<0){requestAnimationFrame(step);return;}
+        const t=Math.min(el/dur,1),e=ease(t);
+        let x=bez(e,'x'),y=bez(e,'y');
+        const e2=ease(Math.min(t+.01,1)),dx=bez(e2,'x')-x,dy=bez(e2,'y')-y;
+        x+=Math.sin(el/1000*fr*6.283+ph)*amp;y+=Math.cos(el/1000*fr*3.1+ph)*amp*.5;
+        const target=Math.max(-40,Math.min(40,Math.atan2(dx,-dy)*57.3));ang+=(target-ang)*.08;
+        const sc=.75+.25*Math.min(t*4,1);
+        b.style.opacity=Math.min(el/400,1);
+        b.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${ang}deg) scale(${sc})`;
+        if(t<1)requestAnimationFrame(step);else b.remove();
+      };
+      requestAnimationFrame(step);
     }
   };
   let opened=false;
@@ -113,7 +129,7 @@ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240'
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     cv.classList.add('opening');
     if(!reduce) setTimeout(flyButterflies,1100);
-    setTimeout(()=>{cv.remove();document.documentElement.style.overflow='';removeEventListener('resize',fit);window.scrollTo(0,0);}, reduce?0:2900);
+    setTimeout(()=>{cv.style.display='none';document.documentElement.style.overflow='';removeEventListener('resize',fit);window.scrollTo(0,0);}, reduce?0:2900);
   };
   cv.addEventListener('click',open);
   document.addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}});
